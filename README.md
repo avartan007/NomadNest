@@ -1,4 +1,4 @@
-# WanderLust 🏡
+# NomadNest
 
 A full-stack Airbnb-inspired rental listing platform built with **Node.js**, **Express**, **MongoDB**, and **EJS**.
 

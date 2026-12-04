@@ -1,0 +1,4 @@
+* text=auto eol=lf
+public/css/** linguist-vendored
+*.css linguist-documentation
+package-lock.json linguist-generated=true
