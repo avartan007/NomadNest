@@ -107,3 +107,7 @@ This app is ready to deploy on **Render** or **Railway**:
 ---
 
 Made with ❤️ | WanderLust &copy; 2025
+
+## Non-Commercial & Privacy Notice
+
+This is a free, non-commercial educational/portfolio project provided **as-is** under the MIT License. Educational rental-listing project. Not affiliated with, endorsed by, or sponsored by Airbnb, Inc. No third-party analytics, ad pixels, or tracking SDKs are included. For privacy, data-erasure (India DPDP), or copyright/takedown requests, please open an issue on this repository or refer to `SECURITY.md`.

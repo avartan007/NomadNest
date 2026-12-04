@@ -20,6 +20,13 @@ const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
 
 const app = express();
+app.disable("x-powered-by");
+app.use((req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    next();
+});
 
 // ---- Database Connection ----
 const MONGO_URL = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/wanderlust";
@@ -37,7 +44,8 @@ app.engine("ejs", ejsMate);
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(methodOverride("_method"));
-app.use(express.static(path.join(__dirname, "public")));
+app.get("/health", (_req, res) => res.status(200).json({ status: "ok", service: "nomadnest" }));
+app.use(express.static(path.join(__dirname, "public"), { maxAge: "7d", etag: true }));
 
 // ---- Session ----
 const store = MongoStore.create({
@@ -101,7 +109,14 @@ app.use((err, req, res, next) => {
     if (res.headersSent) {
         return next(err);
     }
-    let { statusCode = 500, message = "Something went wrong" } = err;
+    const statusCode = err.statusCode || 500;
+    const isProd = process.env.NODE_ENV === "production";
+    if (statusCode >= 500) {
+        console.error(err);
+    }
+    const message = isProd && statusCode >= 500
+        ? "Something went wrong"
+        : (err.message || "Something went wrong");
     res.status(statusCode).render("error.ejs", { message, statusCode });
 });
 
